@@ -1,0 +1,12 @@
+package worker
+
+
+
+type WORKERSTATUS string
+
+
+const (
+	BUSY WORKERSTATUS = "BUSY"
+	IDLE WORKERSTATUS = "IDLE"
+	OFFLINE WORKERSTATUS = "OFFLINE"
+)

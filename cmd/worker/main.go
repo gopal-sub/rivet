@@ -1,7 +1,15 @@
 package main
 
-import "fmt"
+import (
+	"rivet/internal/worker"
+)
 
 func main(){
-	fmt.Println("hi there")
+	newWorker := worker.NewWorker()
+	newWorker.ConnectToQueue()
+	// newWorker.RecieveJobs()
+
 }
+
+
+
