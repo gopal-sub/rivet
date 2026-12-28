@@ -22,7 +22,9 @@ func main(){
 
 	dbConnstr := os.Getenv("POSTGRES_CONNECTION_STR")
 	newDb := db.NewDB(dbConnstr)
+	newDb.Connect()
 
+	
 	newRepo := repository.NewRepo(newDb)
 	newSvc := service.NewService(newRepo)
 	newHandler := handler.NewHandler(newSvc)

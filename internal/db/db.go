@@ -4,6 +4,9 @@ package db
 import (
 	"database/sql"
 	"log"
+
+	_ "github.com/jackc/pgx/v5/stdlib"
+
 )
 
 type DB struct{
@@ -24,10 +27,10 @@ func (db *DB) Connect(){
 	if err != nil {
 		log.Fatal(err)
 	}
-	err = newDb.Ping()
-	if err != nil {
-		log.Fatal(err)
-	}
+	if err = newDb.Ping();err != nil {
+        newDb.Close()
+        log.Fatal(err)
+    }
 
 	db.Pool = newDb
 
